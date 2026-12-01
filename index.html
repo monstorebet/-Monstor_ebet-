@@ -63,9 +63,13 @@ main{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-co
 .prompt:first-child{margin-top:0}
 h1{
   font:400 clamp(20px,5.2vw,58px)/1.2 var(--pix);
-  letter-spacing:-.02em;white-space:nowrap;margin:.5em 0 .45em;
-  text-shadow:0 0 22px rgba(255,255,255,.35);
+  letter-spacing:-.02em;white-space:nowrap;width:fit-content;margin:.5em auto .45em;
+  filter:drop-shadow(0 0 14px rgba(255,255,255,.22));
 }
+h1 .ch{display:inline-block;will-change:transform,color;
+  animation:float 6s ease-in-out infinite,tone 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(calc(var(--a,.16em)*.4)) rotate(-2deg)}50%{transform:translateY(calc(var(--a,.16em)*-1)) rotate(2deg)}}
+@keyframes tone{0%,100%{color:#262626}50%{color:#fff}}
 .sub{font:400 clamp(11px,1.6vw,18px)/1.4 var(--pix);color:#d4d4d4;margin-bottom:.4em}
 .g{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.5em clamp(14px,2.4vw,28px);align-items:baseline;text-align:left}
 .row{display:contents}
@@ -209,40 +213,93 @@ input[type=range]:focus-visible{outline:1px dashed #fff;outline-offset:4px}
   <div class="eq"><b></b><b></b><b></b></div>
 </div>
 
+<div class="player" id="pl4">
+  <button class="pb" aria-label="Play / Pause">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="meta">
+    <div class="ttl">loading...</div>
+    <div class="bar"><i></i></div>
+    <div class="tm"><span class="cu">0:00</span><span class="du">--:--</span></div>
+  </div>
+  <div class="eq"><b></b><b></b><b></b></div>
+</div>
+
+<div class="player" id="pl5">
+  <button class="pb" aria-label="Play / Pause">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="meta">
+    <div class="ttl">loading...</div>
+    <div class="bar"><i></i></div>
+    <div class="tm"><span class="cu">0:00</span><span class="du">--:--</span></div>
+  </div>
+  <div class="eq"><b></b><b></b><b></b></div>
+</div>
+
+<div class="player" id="pl6">
+  <button class="pb" aria-label="Play / Pause">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="meta">
+    <div class="ttl">loading...</div>
+    <div class="bar"><i></i></div>
+    <div class="tm"><span class="cu">0:00</span><span class="du">--:--</span></div>
+  </div>
+  <div class="eq"><b></b><b></b><b></b></div>
+</div>
+
+<div class="player" id="pl7">
+  <button class="pb" aria-label="Play / Pause">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="meta">
+    <div class="ttl">loading...</div>
+    <div class="bar"><i></i></div>
+    <div class="tm"><span class="cu">0:00</span><span class="du">--:--</span></div>
+  </div>
+  <div class="eq"><b></b><b></b><b></b></div>
+</div>
+
 <main>
   <div class="wrap">
     <div class="prompt" data-t="$ whoami" data-s="0" data-p="24"></div>
     <h1 aria-label="?Monstor_ebet?" data-t="?Monstor_ebet?" data-s="1" data-p="90"></h1>
     <div class="sub" data-t="Монстор ебет" data-s="2" data-p="55"></div>
 
-    <div class="prompt" data-t="$ cat about.txt" data-s="3" data-p="24"></div>
+    <div class="prompt" data-t="$ about me.txt" data-s="3" data-p="24"></div>
     <div class="g kv">
       <div class="row"><span class="k" data-t="y.o" data-s="4"></span><span class="v" data-t="??" data-s="4"></span></div>
       <div class="row"><span class="k" data-t="Country" data-s="5"></span><span class="v" data-t="Ukraine" data-s="5"></span></div>
       <div class="row"><span class="k" data-t="Role" data-s="6"></span><span class="v" data-t="Game Dev" data-s="6"></span></div>
       <div class="row"><span class="k" data-t="Founder" data-s="7"></span><span class="v" data-t="Project Rustex" data-s="7"></span></div>
+      <div class="row"><span class="k" data-t="Rust player" data-s="8"></span><span class="v" data-t="2k hours" data-s="8"></span></div>
     </div>
 
-    <div class="prompt" data-t='$ ls "My Projects"' data-s="8" data-p="24"></div>
+    <div class="prompt" data-t='$ ls "My Projects"' data-s="9" data-p="24"></div>
     <div class="g">
-      <div class="row"><span class="v" data-t="├─ Project Vision" data-s="9"></span><span class="st dead" data-t="Expired" data-s="9"></span></div>
-      <div class="row"><span class="v" data-t="└─ Project Rustex" data-s="10"></span><span class="st live v" data-t="In development" data-s="10"></span></div>
+      <div class="row"><span class="v" data-t="├─ Project Vision" data-s="10"></span><span class="st dead" data-t="Expired" data-s="10"></span></div>
+      <div class="row"><span class="v" data-t="└─ Project Rustex" data-s="11"></span><span class="st live v" data-t="In development" data-s="11"></span></div>
     </div>
 
-    <div class="prompt" data-t="$ contact" data-s="11" data-p="24"></div>
+    <div class="prompt" data-t="$ contact" data-s="12" data-p="24"></div>
     <div class="g kv">
       <div class="row">
-        <span class="k" data-t="Discord" data-s="12"></span>
-        <button class="copy" id="dc" title="Нажми, чтобы скопировать ник"><span class="nick" data-t="MonstorGrozny" data-s="12"></span><span class="hint" data-t="[copy]" data-s="12" data-p="40"></span></button>
+        <span class="k" data-t="Discord" data-s="13"></span>
+        <button class="copy" id="dc" title="Нажми, чтобы скопировать ник"><span class="nick" data-t="MonstorGrozny" data-s="13"></span><span class="hint" data-t="[copy]" data-s="13" data-p="40"></span></button>
       </div>
       <div class="row">
-        <span class="k" data-t="Telegram" data-s="13"></span>
-        <a class="copy" href="https://t.me/RustexRBX" target="_blank" rel="noopener noreferrer"><span data-t="t.me/RustexRBX" data-s="13"></span><span class="hint" data-t="[open]" data-s="13" data-p="40"></span></a>
+        <span class="k" data-t="Telegram" data-s="14"></span>
+        <a class="copy" href="https://t.me/RustexRBX" target="_blank" rel="noopener noreferrer"><span data-t="t.me/RustexRBX" data-s="14"></span><span class="hint" data-t="[open]" data-s="14" data-p="40"></span></a>
       </div>
     </div>
 
-    <div class="prompt"><span data-t="$" data-s="14" data-p="24"></span><span class="cur"></span></div>
-    <p class="foot" data-t="/* drag the players · space · ←/→ · m s f r */" data-s="14" data-p="22"></p>
+    <div class="prompt"><span data-t="$" data-s="15" data-p="24"></span><span class="cur"></span></div>
+    <p class="foot" data-t="/* drag the players · space · ←/→ · m s f r */" data-s="15" data-p="22"></p>
   </div>
 </main>
 
@@ -441,6 +498,21 @@ const sc = () => GLY[rnd(GLY.length)];
 const els = [...document.querySelectorAll('[data-t]')];
 els.forEach(el => { el.textContent = el.dataset.t.replace(/\S/g, sc); });
 
+/* nick -> separate letters, each floats and shimmers on its own rhythm */
+function waveify(el) {
+  const txt = el.dataset.t;
+  el.textContent = '';
+  [...txt].forEach((c, i) => {
+    const b = document.createElement('span');
+    b.className = 'ch'; b.setAttribute('aria-hidden', 'true'); b.textContent = c;
+    const r = (a, z) => a + Math.random() * (z - a);        // every letter lives its own life
+    b.style.setProperty('--a', r(0.1, 0.24).toFixed(2) + 'em');
+    b.style.animationDuration = r(4.5, 8).toFixed(2) + 's,' + r(5, 9).toFixed(2) + 's';
+    b.style.animationDelay = (-r(0, 8)).toFixed(2) + 's,' + (-r(0, 9)).toFixed(2) + 's';
+    el.appendChild(b);
+  });
+}
+
 function startDecrypt() {
   const steps = {};
   els.forEach(el => (steps[el.dataset.s] = steps[el.dataset.s] || []).push(el));
@@ -466,7 +538,7 @@ function startDecrypt() {
         const t = now - it.t0;
         if (t < 0) continue;
         const r = (t / it.per) | 0, n = it.f.length;
-        if (r >= n) { it.el.textContent = it.f; it.el.classList.add('ok'); it.done = true; continue; }
+        if (r >= n) { it.el.textContent = it.f; it.el.classList.add('ok'); it.done = true; if (it.el.tagName === 'H1') waveify(it.el); continue; }
         let s = it.f.slice(0, r);
         for (let i = r; i < n; i++) s += it.f[i] === ' ' ? ' ' : sc();
         it.el.textContent = s;
@@ -486,7 +558,11 @@ const TRACKS = [
   { url: 'https://soundcloud.com/user-381111858-727899890/koshmar-fortuna-812-fortuna', title: 'Кошмар - Fortuna812' },   // first track on enter
   { url: 'https://soundcloud.com/maksim-puric/ya-kuryu-mnogo-vydixayu-v',   title: 'Я курю много выдыхаю в…' },
   { url: 'https://soundcloud.com/4q1/dengi-padayut-s-nebes-tiktok',         title: 'Деньги падают с небес' },
-  { url: 'https://soundcloud.com/fortunasound/fuckyall-prod-cloudly006',    title: 'fuckyall prod cloudly006' }
+  { url: 'https://soundcloud.com/fortunasound/fuckyall-prod-cloudly006',    title: 'fuckyall prod cloudly006' },
+  { url: 'https://soundcloud.com/bruhforce/fortuna-812-hollywood-highway',  title: 'Fortuna 812 - Hollywood Highway' },
+  { url: 'https://soundcloud.com/vincent-henriksson-310927588/fortuna-812-my-name-prod', title: 'Fortuna 812 - My Name' },
+  { url: 'https://soundcloud.com/1nv6l1d/ovsyankin-red-lipstick-2-lines',   title: 'Ovsyankin - Red Lipstick 2 Lines' },
+  { url: 'https://soundcloud.com/tiger-88228/sekairotten',                  title: 'sekairotten' }
 ];
 const N = TRACKS.length, T0 = document.title;
 let cur = 0, vol = store.get('vol', 60), muted = false, pending = -1, started = false, scOK = false, ready = 0;
@@ -510,7 +586,7 @@ const sync = () => {
 };
 
 /* ---------- floating players: smooth drag + inertia, one rAF loop ---------- */
-const HOME = [[.74, .06], [.03, .74], [.7, .8], [.04, .08]];     // start spots (fraction of free space)
+const HOME = [[.74, .06], [.03, .74], [.7, .8], [.04, .08], [.4, 0], [0, .4], [.98, .4], [.28, .92]];     // start spots (fraction of free space)
 const P = TRACKS.map((t, i) => {
   const el = t.el = $('#pl' + i);
   t.ttl = el.querySelector('.ttl'); t.bar = el.querySelector('.bar'); t.fill = el.querySelector('.bar i');
