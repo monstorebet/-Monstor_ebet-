@@ -68,8 +68,10 @@ h1{
 }
 h1 .ch{display:inline-block;will-change:transform,color;
   animation:float 6s ease-in-out infinite,tone 7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(calc(var(--a,.16em)*.4)) rotate(-2deg)}50%{transform:translateY(calc(var(--a,.16em)*-1)) rotate(2deg)}}
-@keyframes tone{0%,100%{color:#262626}50%{color:#fff}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}
+  30%{transform:translateY(calc(var(--a,.16em)*-1)) rotate(2deg)}
+  70%{transform:translateY(calc(var(--a,.16em)*.4)) rotate(-2deg)}}
+@keyframes tone{0%,100%{color:#fff}50%{color:#262626}}
 .sub{font:400 clamp(11px,1.6vw,18px)/1.4 var(--pix);color:#d4d4d4;margin-bottom:.4em}
 .g{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.5em clamp(14px,2.4vw,28px);align-items:baseline;text-align:left}
 .row{display:contents}
@@ -292,14 +294,10 @@ input[type=range]:focus-visible{outline:1px dashed #fff;outline-offset:4px}
         <span class="k" data-t="Discord" data-s="13"></span>
         <button class="copy" id="dc" title="Нажми, чтобы скопировать ник"><span class="nick" data-t="MonstorGrozny" data-s="13"></span><span class="hint" data-t="[copy]" data-s="13" data-p="40"></span></button>
       </div>
-      <div class="row">
-        <span class="k" data-t="Telegram" data-s="14"></span>
-        <a class="copy" href="https://t.me/RustexRBX" target="_blank" rel="noopener noreferrer"><span data-t="t.me/RustexRBX" data-s="14"></span><span class="hint" data-t="[open]" data-s="14" data-p="40"></span></a>
-      </div>
     </div>
 
-    <div class="prompt"><span data-t="$" data-s="15" data-p="24"></span><span class="cur"></span></div>
-    <p class="foot" data-t="/* drag the players · space · ←/→ · m s f r */" data-s="15" data-p="22"></p>
+    <div class="prompt"><span data-t="$" data-s="14" data-p="24"></span><span class="cur"></span></div>
+    <p class="foot" data-t="/* drag the players · space · ←/→ · m s f r */" data-s="14" data-p="22"></p>
   </div>
 </main>
 
@@ -508,7 +506,9 @@ function waveify(el) {
     const r = (a, z) => a + Math.random() * (z - a);        // every letter lives its own life
     b.style.setProperty('--a', r(0.1, 0.24).toFixed(2) + 'em');
     b.style.animationDuration = r(4.5, 8).toFixed(2) + 's,' + r(5, 9).toFixed(2) + 's';
-    b.style.animationDelay = (-r(0, 8)).toFixed(2) + 's,' + (-r(0, 9)).toFixed(2) + 's';
+    // start from the plain white resting state and ease in, one letter after another
+    const d = i * 0.12 + r(0, 0.9);
+    b.style.animationDelay = d.toFixed(2) + 's,' + (d + r(0, 0.6)).toFixed(2) + 's';
     el.appendChild(b);
   });
 }
